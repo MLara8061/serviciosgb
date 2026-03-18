@@ -1,0 +1,192 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Contacto — Servicios GB',
+  description: 'Contáctanos para cotizaciones, proyectos o cualquier consulta. Estamos listos para atenderte.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Contacto"
+    title="Hablemos de tu proyecto"
+    subtitle="Cuéntanos qué necesitas y te responderemos a la brevedad. Sin compromisos."
+  />
+
+  <!-- Formulario Web3Forms -->
+  <section class="px-4 py-12 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+    <form
+      id="contactForm"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      class="space-y-6 bg-white dark:bg-slate-900 rounded-2xl shadow-lg p-8"
+    >
+      <!-- Access Key — reemplaza YOUR_ACCESS_KEY con tu clave de web3forms.com -->
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
+      <input type="hidden" name="subject" value="Nuevo contacto desde bavagiservicios.com" />
+      <input type="hidden" name="from_name" value="Servicios GB Web" />
+      <!-- Honeypot anti-spam -->
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Nombre completo <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            autocomplete="name"
+            placeholder="Juan Pérez"
+            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+          />
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Correo electrónico <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="juan@ejemplo.com"
+            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Teléfono
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            placeholder="+52 55 1234 5678"
+            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+          />
+        </div>
+        <div>
+          <label for="service" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Servicio de interés
+          </label>
+          <select
+            id="service"
+            name="service"
+            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+          >
+            <option value="">Selecciona una opción</option>
+            <option value="Construcción y remodelación">Construcción y remodelación</option>
+            <option value="Diseño de planos y proyectos">Diseño de planos y proyectos</option>
+            <option value="Instalaciones hidráulicas y sanitarias">Instalaciones hidráulicas y sanitarias</option>
+            <option value="Instalaciones de aire acondicionado">Instalaciones de aire acondicionado</option>
+            <option value="Tablaroca y acabados interiores">Tablaroca y acabados interiores</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          Mensaje <span class="text-red-500">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={5}
+          placeholder="Cuéntanos sobre tu proyecto o consulta..."
+          class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 resize-none"
+        ></textarea>
+      </div>
+
+      <div id="formStatus" class="hidden text-sm p-3 rounded-lg"></div>
+
+      <button
+        type="submit"
+        id="submitBtn"
+        class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
+      >
+        Enviar mensaje
+      </button>
+    </form>
+  </section>
+
+  <!-- Info de contacto -->
+  <Features2
+    title="Otras formas de contactarnos"
+    columns={4}
+    items={[
+      {
+        title: 'Teléfono',
+        description: '+52 55 1234 5678',
+        icon: 'tabler:phone',
+      },
+      {
+        title: 'Correo',
+        description: 'contacto@bavagiservicios.com',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Ubicación',
+        description: 'Ciudad de México, México',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Horario',
+        description: 'Lun–Vie 8:00–18:00 · Sáb 9:00–13:00',
+        icon: 'tabler:clock',
+      },
+    ]}
+  />
+</Layout>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const status = document.getElementById('formStatus') as HTMLElement | null;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!submitBtn || !status) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    const data = new FormData(form);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const json = await res.json();
+
+      status.classList.remove('hidden');
+      if (json.success) {
+        status.className = 'text-sm p-3 rounded-lg bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
+        status.textContent = 'Mensaje enviado. Te contactaremos pronto.';
+        form.reset();
+      } else {
+        status.className = 'text-sm p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+        status.textContent = 'Hubo un error al enviar el mensaje. Intenta de nuevo.';
+      }
+    } catch {
+      status.classList.remove('hidden');
+      status.className = 'text-sm p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+      status.textContent = 'Error de conexión. Revisa tu internet e intenta de nuevo.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar mensaje';
+    }
+  });
+</script>

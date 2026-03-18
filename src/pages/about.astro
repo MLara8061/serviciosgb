@@ -1,0 +1,157 @@
+---
+import Features2 from '~/components/widgets/Features2.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Content from '~/components/widgets/Content.astro';
+
+const metadata = {
+  title: 'Nosotros',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Widget ******************* -->
+
+  <Hero
+    tagline="Quiénes Somos"
+    image={{
+      src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2070&q=80',
+      alt: 'Equipo Servicios GB',
+    }}
+  >
+    <Fragment slot="title">
+      Construimos con <br />
+      <span class="text-accent dark:text-white">pasión y propósito</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Con más de 10 años de trayectoria comprobada, Servicios GB es una empresa especializada en construcción y diseño
+      integral de proyectos. Nuestro equipo de profesionales acompaña cada etapa del proceso, desde la
+      conceptualización hasta la entrega final.
+    </Fragment>
+  </Hero>
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    title="Nuestra trayectoria en números"
+    stats={[
+      { title: 'Años de experiencia', amount: '10+' },
+      { title: 'Proyectos entregados', amount: '150+' },
+      { title: 'Clientes satisfechos', amount: '98%' },
+      { title: 'Especialistas en equipo', amount: '20+' },
+    ]}
+  />
+
+  <!-- Content Widget — Misión y Visión *** -->
+
+  <Content
+    isReversed
+    items={[
+      {
+        title: 'Nuestra Misión',
+        description:
+          'En Servicios GB, nos comprometemos a ofrecer soluciones integrales de construcción y diseño con los más altos estándares de calidad. Trabajamos para superar las expectativas de nuestros clientes a través de la innovación, la seguridad y un profundo compromiso con la sostenibilidad, construyendo relaciones de largo plazo basadas en la confianza.',
+        icon: 'tabler:target',
+      },
+      {
+        title: 'Nuestra Visión',
+        description:
+          'Consolidarnos como líderes del sector construcción y diseño, reconocidos por nuestra excelencia operativa, capacidad innovadora y compromiso inquebrantable con la calidad. Aspiramos a crecer de forma sostenible, transformando espacios y comunidades con cada proyecto que emprendemos.',
+        icon: 'tabler:eye',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1740&q=80',
+      alt: 'Misión y Visión Servicios GB',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Nuestro propósito</h3>
+      Cada decisión que tomamos está guiada por nuestros valores y nuestro compromiso con el cliente y el entorno.
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-green-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- Steps2 Widget — Valores ********* -->
+
+  <Steps2
+    title="Nuestros valores"
+    subtitle="Los principios que guían cada proyecto, cada decisión y cada relación que construimos."
+    items={[
+      {
+        title: 'Excelencia',
+        description: 'Compromiso con la calidad en cada detalle de nuestros proyectos, sin excepciones.',
+        icon: 'tabler:star',
+      },
+      {
+        title: 'Innovación',
+        description: 'Buscamos soluciones creativas, aplicando tecnología y procesos modernos y eficientes.',
+        icon: 'tabler:bulb',
+      },
+      {
+        title: 'Confianza',
+        description: 'Construimos relaciones sólidas y duraderas con cada cliente y colaborador.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Sostenibilidad',
+        description: 'Adoptamos prácticas responsables con el medio ambiente en todos nuestros procesos.',
+        icon: 'tabler:leaf',
+      },
+      {
+        title: 'Integridad',
+        description: 'Actuamos con honestidad y transparencia en cada etapa de cada proyecto.',
+        icon: 'tabler:heart-handshake',
+      },
+      {
+        title: 'Colaboración',
+        description: 'Trabajamos en equipo con nuestros clientes y colaboradores hacia objetivos comunes.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Responsabilidad',
+        description: 'Asumimos compromisos firmes y nos hacemos cargo de nuestros resultados.',
+        icon: 'tabler:checkbox',
+      },
+      {
+        title: 'Respeto',
+        description: 'Valoramos la diversidad y promovemos un ambiente profesional inclusivo y equitativo.',
+        icon: 'tabler:hand-stop',
+      },
+    ]}
+  />
+
+  <!-- Features2 Widget — Contacto rápido -->
+
+  <Features2
+    title="¿Tienes un proyecto en mente?"
+    tagline="Hablemos"
+    columns={2}
+    items={[
+      {
+        title: 'Escríbenos',
+        description:
+          'Completa nuestro formulario de contacto y uno de nuestros especialistas te responderá a la brevedad.',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Llámanos',
+        description: 'Estamos disponibles para atender tu proyecto y asesorarte sin compromiso.',
+        icon: 'tabler:phone',
+      },
+    ]}
+  />
+</Layout>
+
+
+
+
+
+
+

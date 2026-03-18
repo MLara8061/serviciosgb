@@ -1,0 +1,122 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Portafolio',
+};
+
+const projects = [
+  {
+    title: 'Edificio Comercial Centro',
+    category: 'Estructuras',
+    description: 'Diseno y construccion de edificio comercial de 4 niveles con acabados de alta calidad y cumplimiento normativo.',
+    image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    title: 'Residencia Las Palmas',
+    category: 'Proyectos Arquitectonicos',
+    description: 'Diseno arquitectonico y construccion de residencia bifamiliar de 350 m2, desde el plano conceptual hasta la entrega.',
+    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    title: 'Sistema Hidraulico Industrial',
+    category: 'Sistemas de Agua',
+    description: 'Instalacion completa de sistema hidraulico y sanitario en planta industrial de 2,000 m2.',
+    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    title: 'Climatizacion Corporativa',
+    category: 'Ventilacion y Enfriamiento',
+    description: 'Diseno e instalacion de sistema de ventilacion y enfriamiento de aire para complejo de oficinas corporativas.',
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    title: 'Interiores con Tablaroca',
+    category: 'Tabla Roca y Durock',
+    description: 'Instalacion de muros divisorios y plafones de tablaroca en centro comercial con acabados de primer nivel.',
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    title: 'Centro de Salud Municipal',
+    category: 'Proyectos Arquitectonicos',
+    description: 'Proyecto integral: arquitectura, estructura, instalaciones hidraulicas, ventilacion y acabados interiores.',
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Portafolio"
+    title="Proyectos que hablan <br/><span class='text-green-400'>por si solos</span>"
+    subtitle="Una muestra de nuestra experiencia y capacidad. Cada proyecto refleja nuestro compromiso con la calidad, la innovacion y la satisfaccion del cliente."
+    image={{
+      src: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2070&q=80',
+      alt: 'Portafolio Servicios GB',
+    }}
+  />
+
+  <!-- Carrusel de proyectos destacados -->
+  <ProjectCarousel
+    tagline="Nuestro trabajo"
+    title="Proyectos destacados"
+    subtitle="Mas de 10 anos de experiencia en construccion y diseno integral"
+    projects={projects}
+  />
+
+  <!-- Grid de proyectos con detalle -->
+  <section class="relative py-16 px-4 sm:px-6 not-prose">
+    <BlueprintBackground variant="light" intensity="subtle" />
+    <div class="relative max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <span class="h-px w-12 bg-green-500"></span>
+          <span class="text-green-600 font-semibold text-sm uppercase tracking-widest">Detalle</span>
+          <span class="h-px w-12 bg-green-500"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+          Todos los proyectos
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project) => (
+          <div class="group relative rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+            <div class="relative h-56 overflow-hidden">
+              <img
+                src={project.image}
+                alt={project.title}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 inline-block text-xs font-semibold text-white bg-green-600/90 rounded-full px-3 py-1 backdrop-blur-sm">
+                {project.category}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white group-hover:text-green-600 transition-colors">{project.title}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{project.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Solicitar cotizacion',
+        href: '/contact',
+        icon: 'tabler:mail',
+      },
+    ]}
+    title="Te gustaria un proyecto asi?"
+    subtitle="Contactanos y te ayudamos a hacer realidad tu proyecto con la misma calidad y dedicacion."
+  />
+</Layout>

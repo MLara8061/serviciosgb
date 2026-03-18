@@ -1,0 +1,99 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Sistemas de Agua y Albercas — Servicios GB',
+  description: 'Tratamiento de agua, filtracion, bombeo, diseno y construccion de albercas con acabados veneciano, pebble y gress.',
+};
+
+const projects = [
+  { title: 'Alberca Residencial', image: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.05.34%20PM.jpeg', category: 'Albercas' },
+  { title: 'Sistema Hidraulico Industrial', image: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.05.36%20PM.jpeg', category: 'Sistemas de Agua' },
+  { title: 'Alberca Club Deportivo', image: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.14.48%20PM.jpeg', category: 'Albercas' },
+  { title: 'Tratamiento de Agua', image: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.05.35%20PM.jpeg', category: 'Sistemas de Agua' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Agua y Albercas"
+    title="Sistemas de Agua, <br/><span class='text-green-400'>Albercas y Acabados</span>"
+    subtitle="Soluciones expertas para garantizar el acceso a agua limpia y segura, asi como disenos de albercas que reflejan tu estilo y preferencias."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.05.33%20PM%20(1).jpeg',
+      alt: 'Alberca profesional',
+    }}
+  />
+
+  <Features2
+    title="Nuestros servicios de agua"
+    subtitle="Soluciones integrales para sistemas hidráulicos y acuáticos"
+    columns={3}
+    items={[
+      { title: 'Tratamiento de agua', description: 'Purificación, desinfección, eliminación de contaminantes y reciclaje de agua para uso seguro.', icon: 'tabler:droplet-filled' },
+      { title: 'Sistemas de filtración', description: 'Filtros de agua potable, filtros para piscinas y albercas, y soluciones personalizadas de filtración.', icon: 'tabler:filter' },
+      { title: 'Sistemas de bombeo', description: 'Bombas para agua potable, riego y sistemas de irrigación. Instalación y mantenimiento profesional.', icon: 'tabler:arrows-up' },
+      { title: 'Diseño de albercas', description: 'Diseños personalizados de albercas residenciales y comerciales que se adaptan a tu espacio y estilo.', icon: 'tabler:pool' },
+      { title: 'Construcción de albercas', description: 'Ejecución completa desde excavación hasta acabados finales, con materiales de primera calidad.', icon: 'tabler:building' },
+      { title: 'Iluminación y decoración', description: 'Diseño de espacios al aire libre con iluminación y elementos decorativos que complementan tu alberca.', icon: 'tabler:bulb' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Features2>
+
+  <Content
+    tagline="Acabados para albercas"
+    title="Acabados de primera calidad"
+    items={[
+      { title: 'Veneciano', description: 'Acabado de superficie rugosa y texturizada con piedras naturales de caliza y mármol. Resistente a la abrasión, aspecto clásico y elegante. Ideal para estilo mediterráneo o tradicional.' },
+      { title: 'Pebble (Guijarro)', description: 'Acabado de superficie suave y natural con piedras pequeñas y redondas incrustadas en resina. Resistente a la corrosión, aspecto natural y relajante. Ideal para estilo moderno o minimalista.' },
+      { title: 'Gress (Gres)', description: 'Acabado de superficie porosa y mate con material cerámico de alta calidad. Resistente a la corrosión, aspecto natural y discreto. Ideal para estilo rústico o tradicional.' },
+    ]}
+    image={{
+      src: '/images/services/agua-content1.jpg',
+      alt: 'Acabados de alberca',
+    }}
+  />
+
+  <Content
+    isReversed
+    tagline="Compromiso"
+    title="Calidad en cada proyecto"
+    items={[
+      { title: 'Calidad y eficiencia', description: 'Materiales certificados y procesos que garantizan resultados duraderos en cada instalación.' },
+      { title: 'Atención personalizada', description: 'Respuesta rápida y asesoría directa para diseñar la solución ideal para tu espacio.' },
+      { title: 'Innovación sostenible', description: 'Tecnologías modernas de tratamiento y reciclaje que cuidan el medio ambiente.' },
+      { title: 'Cumplimiento de plazos', description: 'Planificación detallada para entregar tu proyecto en tiempo y dentro del presupuesto.' },
+    ]}
+    image={{
+      src: '/images/services/agua-content2.jpg',
+      alt: 'Alberca residencial',
+    }}
+  />
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Proyectos de sistemas de agua y albercas"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <CallToAction
+    title="Quieres tu propia alberca o sistema de agua?"
+    subtitle="Contactanos y disenaremos la solucion perfecta para tu espacio y necesidades."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

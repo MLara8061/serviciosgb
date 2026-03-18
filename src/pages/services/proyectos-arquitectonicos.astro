@@ -1,0 +1,110 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Proyectos Arquitectonicos y Construccion — Servicios GB',
+  description: 'Diseno conceptual y detallado, planos arquitectonicos y estructurales, proyectos de interiores y exteriores. Construccion integral.',
+};
+
+const projects = [
+  { title: 'Residencia Las Palmas', image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2804.JPEG', category: 'Residencial' },
+  { title: 'Oficinas Corporativas', image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2810.JPEG', category: 'Comercial' },
+  { title: 'Centro de Salud', image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2816.JPEG', category: 'Institucional' },
+  { title: 'Edificio Comercial Centro', image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2820.JPEG', category: 'Comercial' },
+  { title: 'Complejo Habitacional', image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_3183.JPEG', category: 'Residencial' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Arquitectura"
+    title="Disenos, Proyectos Arquitectonicos <br/><span class='text-green-400'>y Construccion</span>"
+    subtitle="Una gama integral de servicios para llevar tus proyectos a vida. Del concepto al plano, del plano a la realidad."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2803.JPEG',
+      alt: 'Proyecto arquitectonico',
+    }}
+  />
+
+  <Content
+    tagline="Diseño y Proyectos"
+    title="Arquitectura a la medida"
+    items={[
+      { title: 'Diseño conceptual y detallado', description: 'Desde la idea inicial hasta el desarrollo completo del proyecto con representaciones visuales precisas.' },
+      { title: 'Planos arquitectónicos y estructurales', description: 'Documentación técnica detallada para la ejecución correcta de cada proyecto.' },
+      { title: 'Proyectos de interiores y exteriores', description: 'Diseño integral de espacios interiores y exteriores que combinan estética y funcionalidad.' },
+      { title: 'Estudios de factibilidad', description: 'Análisis de viabilidad técnica y económica para garantizar el éxito de tu proyecto.' },
+    ]}
+    image={{
+      src: '/images/services/proyectos-content1.jpg',
+      alt: 'Planos arquitectónicos',
+    }}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    tagline="Construcción"
+    title="Ejecución profesional de obras"
+    items={[
+      { title: 'Edificios residenciales y comerciales', description: 'Construcción completa de viviendas, oficinas y espacios comerciales con los más altos estándares.' },
+      { title: 'Obras civiles y estructurales', description: 'Ejecución de proyectos de infraestructura civil con ingeniería de precisión.' },
+      { title: 'Remodelaciones y rehabilitaciones', description: 'Renovación integral de espacios existentes, adaptándolos a nuevas necesidades y estilos.' },
+      { title: 'Instalaciones técnicas', description: 'Instalaciones eléctricas, plomería y HVAC integradas en cada proyecto de construcción.' },
+    ]}
+    image={{
+      src: '/images/services/proyectos-content2.jpg',
+      alt: 'Construcción de edificio',
+    }}
+  />
+
+  <Features2
+    title="Servicios adicionales"
+    subtitle="Acompañamos tu proyecto en cada etapa"
+    columns={2}
+    items={[
+      { title: 'Gestión de proyectos', description: 'Asesoramiento integral en la administración y coordinación de todas las etapas del proyecto.', icon: 'tabler:clipboard-check' },
+      { title: 'Coordinación de permisos', description: 'Gestión ante autoridades para la obtención de licencias y permisos de construcción.', icon: 'tabler:file-certificate' },
+      { title: 'Supervisión y control de calidad', description: 'Monitoreo constante para garantizar que cada detalle cumpla con los estándares establecidos.', icon: 'tabler:eye-check' },
+      { title: 'Mantenimiento y reparaciones', description: 'Servicio post-entrega para mantener tus espacios en óptimas condiciones.', icon: 'tabler:tool' },
+    ]}
+  />
+
+  <Features2
+    title="Nuestro compromiso"
+    columns={2}
+    items={[
+      { title: 'Calidad y excelencia', description: 'Cada proyecto refleja nuestro compromiso con los más altos estándares de calidad.', icon: 'tabler:star' },
+      { title: 'Atención personalizada', description: 'Respuesta rápida y trato directo con nuestro equipo de profesionales.', icon: 'tabler:user-check' },
+      { title: 'Innovación y eficiencia', description: 'Soluciones constructivas modernas que optimizan recursos y tiempos.', icon: 'tabler:bulb' },
+      { title: 'Cumplimiento de plazos', description: 'Planificación rigurosa para entregar en tiempo y dentro del presupuesto acordado.', icon: 'tabler:calendar-check' },
+    ]}
+  />
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Proyectos arquitectonicos que reflejan nuestra experiencia"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <CallToAction
+    title="Listo para comenzar tu proyecto arquitectonico?"
+    subtitle="Contactanos y nuestros arquitectos e ingenieros te ayudaran a materializar tu vision."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

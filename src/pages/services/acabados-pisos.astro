@@ -1,0 +1,98 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Acabados en Pisos de Concreto — Servicios GB',
+  description: 'Sistemas de acabados en concreto hidraulico: estampado, rayado, pulido, texturizado y resina epoxica para superficies duraderas y elegantes.',
+};
+
+const projects = [
+  { title: 'Piso Estampado Hotel', image: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_3383.JPEG', category: 'Estampado' },
+  { title: 'Piso Pulido Corporativo', image: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_3382.JPEG', category: 'Pulido' },
+  { title: 'Resina Epoxica Industrial', image: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_4156.JPEG', category: 'Epoxica' },
+  { title: 'Texturizado Exterior', image: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_4159.JPEG', category: 'Texturizado' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Pisos"
+    title="Acabados en Pisos <br/><span class='text-green-400'>de Concreto Hidraulico</span>"
+    subtitle="Variedad de sistemas de acabados para concreto hidraulico, disenados para mejorar la apariencia y durabilidad de tus superficies."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_3384.JPEG',
+      alt: 'Acabado en piso de concreto',
+    }}
+  />
+
+  <Features2
+    title="Tipos de acabados"
+    subtitle="Ofrecemos una amplia gama de acabados para concreto hidráulico"
+    columns={3}
+    items={[
+      { title: 'Estampado', description: 'Patrones y diseños personalizados en concreto, imitando materiales naturales como madera, piedra o ladrillo.', icon: 'tabler:template' },
+      { title: 'Rayado', description: 'Acabado texturizado con patrones lineales o geométricos que agregan estilo y tracción a la superficie.', icon: 'tabler:line-dashed' },
+      { title: 'Pulido', description: 'Superficie lisa y brillante, ideal para áreas de alto tráfico que requieren un aspecto elegante y profesional.', icon: 'tabler:sparkles' },
+      { title: 'Texturizado', description: 'Acabado rugoso y resistente, perfecto para áreas exteriores o de alto desgaste donde se necesita tracción.', icon: 'tabler:texture' },
+      { title: 'Resina epóxica', description: 'Capa protectora y decorativa que ofrece brillo excepcional y resistencia química para pisos industriales y comerciales.', icon: 'tabler:paint' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Features2>
+
+  <Content
+    tagline="Beneficios"
+    title="Superficies que transforman espacios"
+    items={[
+      { title: 'Mejora la apariencia', description: 'Acabados que incrementan el valor estético de tu propiedad con diseños personalizados y profesionales.' },
+      { title: 'Mayor durabilidad', description: 'Incrementa la resistencia al desgaste y prolonga la vida útil de tus pisos de concreto.' },
+      { title: 'Fácil mantenimiento', description: 'Superficies selladas que facilitan la limpieza y reducen los costos de mantenimiento a largo plazo.' },
+      { title: 'Personalización total', description: 'Adaptamos cada acabado según tus necesidades, estilo y el uso previsto del espacio.' },
+    ]}
+    image={{
+      src: '/images/services/pisos-content1.jpg',
+      alt: 'Piso de concreto con acabado',
+    }}
+  />
+
+  <FAQs
+    title="Aplicaciones"
+    subtitle="Nuestros acabados se aplican en diversos espacios"
+    columns={2}
+    items={[
+      { title: 'Piscinas y albercas', description: 'Acabados antideslizantes y decorativos para los alrededores de áreas acuáticas.' },
+      { title: 'Patios y jardines', description: 'Pisos exteriores resistentes al clima con diseños que complementan tu paisajismo.' },
+      { title: 'Entradas y vestíbulos', description: 'Primera impresión impactante con acabados elegantes en accesos principales.' },
+      { title: 'Cocinas y baños', description: 'Acabados resistentes a la humedad y fáciles de limpiar para áreas de servicio.' },
+      { title: 'Áreas comerciales', description: 'Pisos de alto tráfico con acabados duraderos para locales y centros comerciales.' },
+      { title: 'Áreas industriales', description: 'Resina epóxica y acabados de alta resistencia para plantas y almacenes industriales.' },
+    ]}
+  />
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Acabados en pisos de concreto que transforman espacios"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <CallToAction
+    title="Quieres transformar tus pisos de concreto?"
+    subtitle="Contactanos y exploremos juntos el acabado perfecto para tu espacio."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

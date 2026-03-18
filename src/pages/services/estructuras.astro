@@ -1,0 +1,120 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Estructuras Metalicas y de Concreto — Servicios GB',
+  description: 'Diseno, fabricacion e instalacion de estructuras metalicas y de concreto armado para edificios, naves industriales y almacenes.',
+};
+
+const projects = [
+  { title: 'Nave Industrial Queretaro', image: '/images/services/estructuras-c1.jpg', category: 'Estructura Metalica' },
+  { title: 'Edificio Corporativo CDMX', image: '/images/services/estructuras-c2.jpg', category: 'Concreto Armado' },
+  { title: 'Almacen Logistico', image: '/images/services/estructuras-c3.jpg', category: 'Estructura Mixta' },
+  { title: 'Centro Comercial', image: '/images/services/estructuras-c4.jpg', category: 'Concreto Armado' },
+  { title: 'Planta de Produccion', image: '/images/services/estructuras-c5.jpg', category: 'Estructura Metalica' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Estructuras"
+    title="Sistemas de Estructura <br/><span class='text-green-400'>Metalica y de Concreto</span>"
+    subtitle="Soluciones integrales para proyectos de construccion, desde diseno hasta ejecucion. Calidad y durabilidad en cada proyecto."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/images/services/estructuras-hero.jpg',
+      alt: 'Estructura metalica en construccion',
+    }}
+  />
+
+  <Content
+    tagline="Estructuras Metalicas"
+    title="Fabricacion e instalacion a medida"
+    items={[
+      { title: 'Diseno y fabricacion personalizada', description: 'Estructuras metalicas disenadas a la medida de cada proyecto, con ingenieria de precision.' },
+      { title: 'Vigas, columnas y cerchas', description: 'Instalacion de elementos estructurales de acero con los mas altos estandares de seguridad.' },
+      { title: 'Naves industriales y almacenes', description: 'Construccion de edificios, naves industriales y almacenes con estructura metalica de alta resistencia.' },
+      { title: 'Rehabilitacion estructural', description: 'Refuerzo y rehabilitacion de estructuras metalicas existentes para prolongar su vida util.' },
+    ]}
+    image={{
+      src: '/images/services/estructuras-content1.jpg',
+      alt: 'Estructura metalica',
+    }}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    tagline="Estructuras de Concreto"
+    title="Cimentaciones y concreto armado"
+    items={[
+      { title: 'Cimentaciones profundas y superficiales', description: 'Diseno y construccion de cimentaciones adaptadas a las condiciones del terreno y requerimientos del proyecto.' },
+      { title: 'Concreto armado y prefabricado', description: 'Edificios de concreto armado y prefabricado con materiales certificados de alta calidad.' },
+      { title: 'Piscinas y estructuras especiales', description: 'Construccion de albercas, piscinas y estructuras de concreto para usos especiales.' },
+      { title: 'Reparacion de estructuras danadas', description: 'Diagnostico, reparacion y refuerzo de estructuras de concreto que presenten deterioro o dano.' },
+    ]}
+    image={{
+      src: '/images/services/estructuras-content2.jpg',
+      alt: 'Estructura de concreto',
+    }}
+  />
+
+  <Features2
+    title="Beneficios"
+    subtitle="Por que elegir nuestros servicios de estructuras?"
+    columns={2}
+    items={[
+      { title: 'Calidad y durabilidad', description: 'Materiales certificados y procesos constructivos que garantizan la vida util de cada estructura.', icon: 'tabler:shield-check' },
+      { title: 'Eficiencia en tiempo y costo', description: 'Planificacion detallada que optimiza recursos y cumple con los plazos establecidos.', icon: 'tabler:clock-check' },
+      { title: 'Diseno personalizado', description: 'Cada proyecto se adapta a las necesidades especificas del cliente y las condiciones del sitio.', icon: 'tabler:adjustments' },
+      { title: 'Cumplimiento normativo', description: 'Todos nuestros proyectos cumplen con las normas y regulaciones de construccion vigentes.', icon: 'tabler:certificate' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Features2>
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Una muestra de nuestros proyectos de estructuras metalicas y de concreto"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <FAQs
+    title="Aplicaciones"
+    subtitle="Nuestros servicios de estructuras se aplican en diversos sectores"
+    columns={2}
+    items={[
+      { title: 'Edificios residenciales y comerciales', description: 'Estructuras para viviendas, oficinas, centros comerciales y desarrollos inmobiliarios.' },
+      { title: 'Industrias y talleres', description: 'Naves industriales, talleres y plantas de produccion con estructura resistente y funcional.' },
+      { title: 'Infraestructura publica y privada', description: 'Proyectos de infraestructura como puentes, estacionamientos y obras civiles.' },
+      { title: 'Renovacion y rehabilitacion', description: 'Refuerzo y rehabilitacion de estructuras existentes para adaptarlas a nuevos usos o cargas.' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </FAQs>
+
+  <CallToAction
+    title="Tienes un proyecto estructural en mente?"
+    subtitle="Contactanos y nuestros ingenieros te asesoraran para encontrar la mejor solucion."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

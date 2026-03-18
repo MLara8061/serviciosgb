@@ -1,0 +1,111 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Tablaroca y Durock — Servicios GB',
+  description: 'Instalacion profesional de tableros de yeso y paneles de cemento Durock para muros, plafones, fachadas y acabados interiores.',
+};
+
+const projects = [
+  { title: 'Interiores Centro Comercial', image: '/images/services/tablaroca-c1.jpg', category: 'Tablaroca' },
+  { title: 'Oficinas Ejecutivas', image: '/images/services/tablaroca-c2.jpg', category: 'Plafones' },
+  { title: 'Fachada Comercial', image: '/images/services/tablaroca-card.jpg', category: 'Durock' },
+  { title: 'Divisiones Industriales', image: '/images/services/tablaroca-hero.jpg', category: 'Tablaroca' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Acabados"
+    title="Tablaroca <br/><span class='text-green-400'>y Durock</span>"
+    subtitle="Soluciones integrales de construccion y renovacion utilizando materiales de alta calidad. Versatilidad, resistencia y acabados profesionales."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/images/services/tablaroca-hero.jpg',
+      alt: 'Instalacion de tablaroca',
+    }}
+  />
+
+  <Content
+    tagline="Tablaroca"
+    title="Tableros de yeso profesionales"
+    items={[
+      { title: 'Paredes y techos', description: 'Instalación de tableros de yeso para la construcción de paredes y techos con acabado limpio y preciso.' },
+      { title: 'Divisiones interiores y exteriores', description: 'Muros divisorios que optimizan los espacios, con aislamiento acústico y térmico.' },
+      { title: 'Acabados lisos y texturizados', description: 'Superficies de acabado profesional, lisas o texturizadas, listas para pintura o decoración.' },
+      { title: 'Reparación y refuerzo', description: 'Rehabilitación de estructuras de tablaroca existentes, reparando daños y reforzando áreas debilitadas.' },
+    ]}
+    image={{
+      src: '/images/services/tablaroca-c3.jpg',
+      alt: 'Tablaroca instalada',
+    }}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    tagline="Durock"
+    title="Paneles de cemento resistentes"
+    items={[
+      { title: 'Paredes y techos resistentes', description: 'Paneles de cemento Durock ideales para áreas que requieren mayor resistencia a impactos y desgaste.' },
+      { title: 'Resistencia a humedad y fuego', description: 'Material que soporta condiciones de alta humedad y es resistente al fuego, ideal para baños y cocinas.' },
+      { title: 'Acabados rugosos y texturizados', description: 'Superficies con textura natural que permiten diversos acabados decorativos.' },
+      { title: 'Rehabilitación de áreas dañadas', description: 'Restauración de zonas afectadas por agua o fuego utilizando paneles de cemento de alta durabilidad.' },
+    ]}
+    image={{
+      src: '/images/services/tablaroca-card.jpg',
+      alt: 'Panel Durock',
+    }}
+  />
+
+  <Features2
+    title="Beneficios"
+    subtitle="Ventajas de trabajar con tablaroca y Durock"
+    columns={2}
+    items={[
+      { title: 'Resistencia a humedad y fuego', description: 'Materiales que soportan condiciones extremas, ideales para cualquier tipo de ambiente.', icon: 'tabler:flame-off' },
+      { title: 'Durabilidad y longevidad', description: 'Instalaciones que mantienen su integridad y apariencia con el paso del tiempo.', icon: 'tabler:shield-check' },
+      { title: 'Fácil instalación', description: 'Procesos optimizados que reducen tiempos de ejecución sin sacrificar calidad.', icon: 'tabler:clock-check' },
+      { title: 'Versatilidad en diseño', description: 'Infinitas posibilidades de diseño y acabados para adaptar cada espacio a tu visión.', icon: 'tabler:palette' },
+    ]}
+  />
+
+  <FAQs
+    title="Aplicaciones"
+    subtitle="Dónde aplicamos estos materiales"
+    columns={2}
+    items={[
+      { title: 'Edificios residenciales y comerciales', description: 'Divisiones, plafones y acabados para viviendas, oficinas y locales comerciales.' },
+      { title: 'Áreas húmedas', description: 'Baños, cocinas y lavanderías donde se requiere resistencia a la humedad.' },
+      { title: 'Renovación y rehabilitación', description: 'Transformación de espacios existentes con soluciones rápidas y de alta calidad.' },
+      { title: 'Proyectos industriales y comerciales', description: 'Muros divisorios y acabados para naves industriales, bodegas y establecimientos comerciales.' },
+    ]}
+  />
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Proyectos de tablaroca y Durock"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <CallToAction
+    title="Necesitas tablaroca o Durock para tu proyecto?"
+    subtitle="Contactanos para una evaluacion y cotizacion personalizada."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

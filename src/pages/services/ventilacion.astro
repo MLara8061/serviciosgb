@@ -1,0 +1,96 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProjectCarousel from '~/components/widgets/ProjectCarousel.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Ventilacion, Extraccion y Enfriamiento de Aire — Servicios GB',
+  description: 'Aire acondicionado, ventilacion, cortinas de aire, HVAC y extraccion de aire para espacios industriales, comerciales y residenciales.',
+};
+
+const projects = [
+  { title: 'Climatizacion Corporativa', image: '/images/services/ventilacion-card.jpg', category: 'HVAC' },
+  { title: 'Ventilacion Industrial', image: '/images/services/ventilacion-hero.jpg', category: 'Extraccion' },
+  { title: 'Sistema de Enfriamiento', image: '/images/services/ventilacion-c1.jpg', category: 'Climatizacion' },
+  { title: 'Restaurante Aire Limpio', image: '/images/services/ventilacion-c2.jpg', category: 'Extraccion' },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Climatizacion"
+    title="Ventilacion, Extraccion <br/><span class='text-green-400'>y Enfriamiento de Aire</span>"
+    subtitle="Soluciones integrales para mantener un ambiente comodo y saludable en tus espacios. Sistemas de ventilacion, aire acondicionado, cortinas de aire, HVAC y extraccion."
+    actions={[
+      { variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Ver todos los servicios', href: '/services' },
+    ]}
+    image={{
+      src: '/images/services/ventilacion-hero.jpg',
+      alt: 'Sistema de ventilacion industrial',
+    }}
+  />
+
+  <Features2
+    title="Nuestros servicios de climatización"
+    subtitle="Sistemas completos para el control del ambiente en cualquier espacio"
+    columns={3}
+    items={[
+      { title: 'Aire acondicionado', description: 'Instalación y mantenimiento de sistemas de enfriamiento y calefacción para todo tipo de espacios.', icon: 'tabler:snowflake' },
+      { title: 'Ventilación', description: 'Diseño e instalación de sistemas de ventilación para renovar el aire y eliminar contaminantes.', icon: 'tabler:wind' },
+      { title: 'Cortinas de aire', description: 'Soluciones para controlar la temperatura y humedad en entradas y salidas de establecimientos.', icon: 'tabler:layout-distribute-vertical' },
+      { title: 'HVAC', description: 'Diseño e instalación de sistemas integrales de calefacción, ventilación y aire acondicionado.', icon: 'tabler:temperature' },
+      { title: 'Extracción de aire', description: 'Eliminación de humos, olores y contaminantes en cocinas, baños y áreas industriales.', icon: 'tabler:arrow-bar-up' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <BlueprintBackground variant="light" intensity="subtle" />
+    </Fragment>
+  </Features2>
+
+  <Content
+    tagline="Beneficios"
+    title="Ambientes saludables y eficientes"
+    items={[
+      { title: 'Calidad del aire', description: 'Mejora la calidad del aire interior, reduciendo alérgenos, contaminantes y partículas dañinas para la salud.' },
+      { title: 'Confort y productividad', description: 'Ambientes climatizados que incrementan la comodidad y la productividad en espacios de trabajo.' },
+      { title: 'Eficiencia energética', description: 'Sistemas diseñados para reducir el consumo energético y los costos operativos.' },
+      { title: 'Protección de equipos', description: 'Control de temperatura y humedad que protege equipos, mobiliario e instalaciones.' },
+    ]}
+    image={{
+      src: '/images/services/ventilacion-card.jpg',
+      alt: 'Sistema HVAC',
+    }}
+  />
+
+  <FAQs
+    title="Aplicaciones"
+    subtitle="Nuestros sistemas se adaptan a cualquier tipo de espacio"
+    columns={2}
+    items={[
+      { title: 'Residencias y edificios comerciales', description: 'Climatización integral para hogares, oficinas y centros comerciales con máximo confort.' },
+      { title: 'Industrias y talleres', description: 'Ventilación y extracción industrial para ambientes de trabajo seguros y productivos.' },
+      { title: 'Restaurantes y gastronomía', description: 'Extracción de humos y olores, climatización de salones y cocinas industriales.' },
+      { title: 'Hospitales y centros de salud', description: 'Sistemas especializados que cumplen con los estándares sanitarios de calidad del aire.' },
+    ]}
+  />
+
+  <ProjectCarousel
+    tagline="Portafolio"
+    title="Proyectos"
+    subtitle="Proyectos de ventilacion y climatizacion"
+    projects={projects}
+    callToAction={{ text: 'Conoce mas', href: '/portafolio' }}
+  />
+
+  <CallToAction
+    title="Necesitas climatizar tu espacio?"
+    subtitle="Contactanos y disenaremos el sistema perfecto para tu ambiente."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+  />
+</Layout>

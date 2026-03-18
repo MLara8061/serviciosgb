@@ -1,0 +1,123 @@
+---
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import BlueprintBackground from '~/components/ui/BlueprintBackground.astro';
+
+const metadata = {
+  title: 'Servicios',
+};
+
+const services = [
+  {
+    title: 'Estructuras Metalicas y de Concreto',
+    description: 'Diseno, fabricacion e instalacion de estructuras metalicas y de concreto armado para edificios, naves industriales y almacenes. Rehabilitacion y refuerzo de estructuras existentes.',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    color: 'from-green-500 to-emerald-700',
+    href: '/services/estructuras',
+  },
+  {
+    title: 'Proyectos Arquitectonicos',
+    description: 'Diseno conceptual y detallado, planos arquitectonicos y estructurales, proyectos de interiores y exteriores. Construccion de edificios residenciales y comerciales.',
+    image: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2810.JPEG',
+    color: 'from-emerald-500 to-teal-700',
+    href: '/services/proyectos-arquitectonicos',
+  },
+  {
+    title: 'Sistemas de Agua y Albercas',
+    description: 'Tratamiento y purificacion de agua, sistemas de filtracion y bombeo. Diseno y construccion de albercas con acabados veneciano, pebble y gress.',
+    image: '/SISTEMAS%20DE%20AGUA/4TRATAMIENTO%20DE%20AGUA2/WhatsApp%20Image%202024-10-09%20at%201.05.35%20PM%20(1).jpeg',
+    color: 'from-teal-500 to-cyan-700',
+    href: '/services/sistemas-de-agua',
+  },
+  {
+    title: 'Ventilacion, Extraccion y Enfriamiento',
+    description: 'Aire acondicionado, ventilacion, cortinas de aire, HVAC y extraccion de humos. Soluciones integrales para ambientes comodos y saludables.',
+    image: '/images/services/ventilacion-card.jpg',
+    color: 'from-cyan-500 to-blue-700',
+    href: '/services/ventilacion',
+  },
+  {
+    title: 'Tablaroca y Durock',
+    description: 'Instalacion profesional de tableros de yeso y paneles de cemento para muros divisorios, plafones y fachadas. Resistencia a humedad y fuego con acabados de alta calidad.',
+    image: '/images/services/tablaroca-card.jpg',
+    color: 'from-green-600 to-emerald-800',
+    href: '/services/tablaroca',
+  },
+  {
+    title: 'Acabados en Pisos de Concreto',
+    description: 'Sistemas de acabados en concreto hidraulico: estampado, rayado, pulido, texturizado y resina epoxica. Mejora la apariencia y durabilidad de tus superficies.',
+    image: '/ACABADOS%20EN%20PISOS%20DE%20CONCRETO/1ACABADO%20EN%20PISOS/IMG_3382.JPEG',
+    color: 'from-emerald-600 to-green-800',
+    href: '/services/acabados-pisos',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <ServiceHero
+    tagline="Nuestros Servicios"
+    title="Soluciones integrales <br/><span class='text-green-400'>de construccion y diseno</span>"
+    subtitle="En Servicios GB ofrecemos una amplia gama de servicios especializados para atender cada necesidad de tu proyecto, con los mas altos estandares de calidad."
+    actions={[{ variant: 'primary', text: 'Solicitar cotizacion', href: '/contact', icon: 'tabler:mail' }]}
+    image={{
+      src: '/PROYECTOS%20ARQUITECTONICOS/3DISE%C3%91O/IMG_2803.JPEG',
+      alt: 'Servicios de construccion Servicios GB',
+    }}
+  />
+
+  <section class="relative py-20 px-4 sm:px-6 max-w-7xl mx-auto not-prose" id="servicios">
+    <BlueprintBackground variant="light" intensity="subtle" />
+    <div class="relative text-center mb-14">
+      <span class="inline-block text-green-600 font-bold text-sm uppercase tracking-widest mb-3">Lo que hacemos</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+        Soluciones especializadas<br class="hidden sm:block" /> para cada proyecto
+      </h2>
+      <p class="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+        Servicios integrales de construccion y diseno con los mas altos estandares de calidad.
+      </p>
+    </div>
+
+    <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map((svc) => (
+        <div class="group relative bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-2xl border border-gray-100 dark:border-slate-700 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src={svc.image}
+              alt={svc.title}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <div class={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${svc.color}`}></div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-green-600 transition-colors duration-300">{svc.title}</h3>
+            <p class="text-gray-500 dark:text-gray-400 mb-6 leading-relaxed text-sm">{svc.description}</p>
+            <a href={svc.href} class="inline-flex items-center gap-1.5 text-green-600 font-semibold text-sm group-hover:gap-2.5 transition-all duration-300">
+              Ver mas
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Solicitar cotizacion',
+        href: '/contact',
+        icon: 'tabler:mail',
+      },
+    ]}
+    title="Necesitas uno de nuestros servicios?"
+    subtitle="Cuentanos sobre tu proyecto y te ofreceremos la solucion adaptada a tus necesidades y presupuesto."
+  />
+</Layout>
+
+

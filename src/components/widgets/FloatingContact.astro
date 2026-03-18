@@ -1,0 +1,165 @@
+---
+const phone = '9983403114';
+const whatsappUrl = `https://wa.me/52${phone}`;
+const callUrl = `tel:+52${phone}`;
+---
+
+<div class="fixed bottom-6 right-6 z-50" id="floating-contact">
+  <div class="flex flex-col items-end gap-3">
+
+    <!-- Contact options (shown when FAB is open) -->
+    <div
+      id="contact-options"
+      class="flex flex-col items-end gap-3 opacity-0 scale-90 pointer-events-none transition-all duration-300 origin-bottom-right"
+    >
+      <!-- WhatsApp -->
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-3 bg-white dark:bg-slate-800 rounded-full pl-4 pr-2 py-2 shadow-lg hover:shadow-xl border border-gray-200 dark:border-slate-600 transition-all duration-300 hover:-translate-y-0.5"
+      >
+        <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">WhatsApp</span>
+        <span class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Llamar -->
+      <a
+        href={callUrl}
+        class="flex items-center gap-3 bg-white dark:bg-slate-800 rounded-full pl-4 pr-2 py-2 shadow-lg hover:shadow-xl border border-gray-200 dark:border-slate-600 transition-all duration-300 hover:-translate-y-0.5"
+      >
+        <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">Llamar</span>
+        <span class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Bottom row: notification bubble (left) + FAB (right) -->
+    <div class="flex items-center gap-3">
+
+      <!-- Notification bubble: slides in from the right toward the FAB -->
+      <div
+        id="contact-bubble"
+        class="opacity-0 pointer-events-none transition-all duration-500 translate-x-4"
+      >
+        <div class="bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-600 whitespace-nowrap relative">
+          Hola, &#0191;te puedo ayudar?
+          <span class="absolute -right-[8px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[7px] border-t-transparent border-b-[7px] border-b-transparent border-l-[8px] border-l-white dark:border-l-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- FAB + Badge wrapper -->
+      <div class="relative shrink-0">
+        <button
+          id="contact-fab"
+          type="button"
+          aria-label="Contactanos"
+          class="fab-buzz w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-lg flex items-center justify-center transition-colors duration-300"
+        >
+          <svg id="fab-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
+          </svg>
+          <svg id="fab-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Red notification badge: rendered AFTER the button so it paints on top -->
+        <span
+          id="contact-badge"
+          class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center opacity-0 scale-50 transition-all duration-300 pointer-events-none"
+          style="z-index: 9999;"
+        >1</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes buzz {
+    0%        { transform: translateX(0)    rotate(0deg);  }
+    2%        { transform: translateX(-3px) rotate(-4deg); }
+    4%        { transform: translateX(3px)  rotate(4deg);  }
+    6%        { transform: translateX(-3px) rotate(-3deg); }
+    8%        { transform: translateX(3px)  rotate(3deg);  }
+    10%       { transform: translateX(-2px) rotate(-2deg); }
+    12%       { transform: translateX(2px)  rotate(2deg);  }
+    14%       { transform: translateX(-1px) rotate(-1deg); }
+    16%       { transform: translateX(1px)  rotate(1deg);  }
+    18%, 100% { transform: translateX(0)    rotate(0deg);  }
+  }
+  .fab-buzz {
+    animation: buzz 4s ease-in-out infinite;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
+  }
+  .fab-buzz.open {
+    animation: none;
+    transform: none;
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const fab       = document.getElementById('contact-fab')     as HTMLButtonElement | null;
+    const options   = document.getElementById('contact-options') as HTMLElement | null;
+    const iconOpen  = document.getElementById('fab-icon-open')   as HTMLElement | null;
+    const iconClose = document.getElementById('fab-icon-close')  as HTMLElement | null;
+    const bubble    = document.getElementById('contact-bubble')  as HTMLElement | null;
+    const badge     = document.getElementById('contact-badge')   as HTMLElement | null;
+
+    if (!fab || !options || !iconOpen || !iconClose || !bubble || !badge) return;
+
+    let isOpen = false;
+
+    const notifTimer = setTimeout(() => {
+      bubble!.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-4');
+      bubble!.classList.add('opacity-100', 'translate-x-0');
+      badge!.classList.remove('opacity-0', 'scale-50', 'pointer-events-none');
+      badge!.classList.add('opacity-100', 'scale-100');
+    }, 10000);
+
+    function dismissNotif() {
+      clearTimeout(notifTimer);
+      bubble!.classList.add('opacity-0', 'pointer-events-none', 'translate-x-4');
+      bubble!.classList.remove('opacity-100', 'translate-x-0');
+      badge!.classList.add('opacity-0', 'scale-50', 'pointer-events-none');
+      badge!.classList.remove('opacity-100', 'scale-100');
+    }
+
+    function toggle() {
+      isOpen = !isOpen;
+      dismissNotif();
+
+      if (isOpen) {
+        options!.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+        options!.classList.add('opacity-100', 'scale-100');
+        iconOpen!.classList.add('hidden');
+        iconClose!.classList.remove('hidden');
+        fab!.classList.add('open');
+      } else {
+        options!.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+        options!.classList.remove('opacity-100', 'scale-100');
+        iconOpen!.classList.remove('hidden');
+        iconClose!.classList.add('hidden');
+        fab!.classList.remove('open');
+      }
+    }
+
+    fab.addEventListener('click', toggle);
+
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('floating-contact');
+      if (isOpen && container && !container.contains(e.target as Node)) {
+        toggle();
+      }
+    });
+  });
+</script>
